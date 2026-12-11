@@ -211,7 +211,9 @@ footer p{margin:6px 0}footer a:hover{color:var(--gold)}
 // Imágenes: ilustraciones arquitectónicas generadas en SVG (sin dependencias externas).
 // Para usar fotos reales, reemplazá la función img() por URLs embebidas como data: URI.
 const FOTOS = {
-  4: "casa nova.jpeg"
+  4: "casa nova.jpeg",
+  6: "cabaña 1.jpeg",
+  7: "cabaña 2.jpeg"
 };
 document.querySelectorAll("[data-img]").forEach(e => {
   const ruta = FOTOS[+e.dataset.img];
