@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova Inmobiliaria</title>
+<meta name="claude:search" content="Sitio web de una inmobiliaria ficticia llamada Nova Inmobiliaria, con portada, presentación, cuatro propiedades destacadas, servicios de compra, venta y alquiler, formulario de contacto y botón de WhatsApp. Estética minimalista en blanco, negro y dorado. Parecido a un sitio corporativo de real estate de lujo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f6f4ef;--ink:#111;--mut:#6b6b6b;--line:#e4e0d6;--gold:#b8923a;--dark:#0e0e0e;--darkink:#f3efe6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--bg2:#161616;--ink:#f3efe6;--mut:#a39f94;--line:#2a2a2a;--gold:#d4af5a}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--bg2:#161616;--ink:#f3efe6;--mut:#a39f94;--line:#2a2a2a;--gold:#d4af5a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dark);z-index:60}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:104px 0}
+h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.lead{color:var(--mut);max-width:56ch;margin:16px 0 0}
+.btn{display:inline-block;padding:15px 34px;border:1px solid var(--gold);background:var(--gold);color:#111;font:500 14px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff8}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--dark);color:var(--darkink);border-bottom:1px solid #ffffff14}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:600 1.6rem "Cormorant Garamond",serif;letter-spacing:.14em}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:14px}
+nav a{opacity:.8;transition:opacity .2s,color .2s}nav a:hover{opacity:1;color:var(--gold)}
+.burger{display:none;background:none;border:0;color:inherit;font-size:26px;cursor:pointer}
+@media(max-width:820px){.burger{display:block}
+nav ul{position:absolute;left:0;right:0;top:72px;background:var(--dark);flex-direction:column;gap:0;padding:8px 24px 20px;display:none;border-bottom:1px solid #ffffff14}
+nav ul.open{display:flex}nav li a{display:block;padding:14px 0}}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 72px);display:flex;align-items:flex-end;padding:0;color:#fff;background:#111 center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 20%,#000c 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:88px;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);max-width:13ch;font-weight:500}
+.hero p{max-width:46ch;opacity:.85;margin:22px 0 34px;font-size:1.05rem}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+/* nosotros */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
+.about .pic{aspect-ratio:4/5;background:center/cover;border:1px solid var(--line)}
+.stats{display:flex;gap:44px;margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font:500 2.8rem "Cormorant Garamond",serif;color:var(--gold);line-height:1}
+.stats small{color:var(--mut);font-size:13px}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:40px}section{padding:76px 0}}
+/* props */
+.props{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);color:var(--ink);padding:9px 20px;font:400 13px Inter,sans-serif;cursor:pointer;transition:.25s}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.card{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.card .img{aspect-ratio:4/3;background:center/cover;position:relative;overflow:hidden}
+.card .img i{position:absolute;inset:0;background:inherit;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img i{transform:scale(1.06)}
+.tag{position:absolute;left:14px;top:14px;z-index:1;background:var(--dark);color:var(--gold);font-size:12px;padding:5px 12px}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.65rem}
+.price{font:500 1.5rem "Cormorant Garamond",serif;color:var(--gold)}
+.loc{color:var(--mut);font-size:14px}
+.feat{display:flex;gap:16px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+.card .btn{margin-top:16px;padding:12px;text-align:center;background:transparent;color:var(--ink);border-color:var(--ink)}
+.card .btn:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.card[hidden]{display:none}
+/* servicios */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:52px;border:1px solid var(--line)}
+.svc article{padding:44px 34px;border-right:1px solid var(--line);transition:background .3s}
+.svc article:last-child{border-right:0}
+.svc article:hover{background:var(--bg2)}
+.svc svg{width:38px;height:38px;stroke:var(--gold);fill:none;stroke-width:1.2;margin-bottom:22px}
+.svc h3{font-size:1.9rem;margin-bottom:10px}
+.svc p{color:var(--mut);margin:0 0 18px}
+.svc a{color:var(--gold);font-size:14px;border-bottom:1px solid var(--gold)}
+@media(max-width:820px){.svc article{border-right:0;border-bottom:1px solid var(--line)}}
+/* contacto */
+.contact{background:var(--dark);color:var(--darkink)}
+.contact .lead{color:#b9b4a8}
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:72px}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr;gap:44px}}
+form{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+label{font-size:13px;color:#b9b4a8;display:grid;gap:6px}
+input,select,textarea{font:300 16px Inter,sans-serif;color:#fff;background:#ffffff0d;border:1px solid #ffffff2e;padding:13px 14px;width:100%;border-radius:0}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
+textarea{min-height:120px;resize:vertical}
+.err{color:#e58a7a;font-size:12px;min-height:0}
+.ok{display:none;border:1px solid var(--gold);padding:26px;color:var(--darkink)}
+.ok.show{display:block;animation:rise .6s both}
+.wa{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:#25d366;color:#0b2e17;padding:14px 26px;font:500 14px Inter,sans-serif;transition:transform .25s}
+.wa:hover{transform:translateY(-2px)}
+.wa svg{width:20px;height:20px;fill:currentColor}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0006}
+.fab svg{width:28px;height:28px;fill:#0b2e17}
+/* footer */
+footer{background:#080808;color:#a9a597;padding:64px 0 36px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+footer h4{color:var(--darkink);font:500 1.3rem "Cormorant Garamond",serif;margin:0 0 14px}
+footer p{margin:6px 0}footer a:hover{color:var(--gold)}
+.soc{display:flex;gap:12px;margin-top:6px}
+.soc a{width:40px;height:40px;border:1px solid #ffffff2e;display:grid;place-items:center;transition:.25s}
+.soc a:hover{border-color:var(--gold);background:var(--gold);color:#111}
+.soc svg{width:18px;height:18px;fill:currentColor}
+.copy{border-top:1px solid #ffffff14;margin-top:44px;padding-top:24px;font-size:13px}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#inicio" class="logo">NOVA<span>.</span></a>
+<nav aria-label="Principal"><ul id="menu">
+<li><a href="#nosotros">Nosotros</a></li><li><a href="#propiedades">Propiedades</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#contacto">Contacto</a></li>
+</ul></nav>
+<button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio" data-img="0">
+<div class="wrap">
+<h1>Encontrá el hogar que te representa</h1>
+<p>Propiedades seleccionadas en Rosario y alrededores, con un acompañamiento claro y transparente en cada paso.</p>
+<div class="btns"><a class="btn" href="#propiedades">Explorar propiedades</a><a class="btn ghost" href="#contacto">Hablar con un asesor</a></div>
+</div>
+</section>
+
+<section id="nosotros"><div class="wrap about">
+<div class="rv">
+<h2>Una inmobiliaria con criterio y cercanía</h2>
+<p class="lead">En Nova llevamos más de quince años ayudando a familias e inversores a tomar buenas decisiones. Seleccionamos cada propiedad, verificamos su documentación y te contamos todo, también lo que no se ve en las fotos.</p>
+<div class="stats">
+<div><b data-n="15">0</b><small>años de trayectoria</small></div>
+<div><b data-n="850">0</b><small>operaciones cerradas</small></div>
+<div><b data-n="98">0</b><small>% de clientes que nos recomiendan</small></div>
+</div></div>
+<div class="pic rv" data-img="5" role="img" aria-label="Fachada de una casa moderna al atardecer"></div>
+</div></section>
+
+<section class="props" id="propiedades"><div class="wrap">
+<div class="head rv">
+<div><h2>Propiedades destacadas</h2><p class="lead">Una selección de lo mejor de nuestro catálogo actual.</p></div>
+<div class="tabs" role="group" aria-label="Filtrar por operación">
+<button aria-pressed="true" data-f="all">Todas</button><button aria-pressed="false" data-f="venta">Venta</button><button aria-pressed="false" data-f="alquiler">Alquiler</button>
+</div></div>
+<div class="grid">
+<article class="card rv" data-op="venta"><div class="img" data-img="1"><span class="tag">Venta</span><i data-img="1"></i></div><div class="body"><h3>Casa Fisherton</h3><span class="price">USD 485.000</span><span class="loc">Fisherton, Rosario</span><div class="feat"><span>4 dorm.</span><span>3 baños</span><span>320 m²</span></div><a class="btn" href="#contacto" data-p="Casa Fisherton">Consultar</a></div></article>
+<article class="card rv" data-op="venta"><div class="img" data-img="2"><span class="tag">Venta</span><i data-img="2"></i></div><div class="body"><h3>Penthouse Puerto Norte</h3><span class="price">USD 720.000</span><span class="loc">Puerto Norte, Rosario</span><div class="feat"><span>3 dorm.</span><span>3 baños</span><span>210 m²</span></div><a class="btn" href="#contacto" data-p="Penthouse Puerto Norte">Consultar</a></div></article>
+<article class="card rv" data-op="alquiler"><div class="img" data-img="3"><span class="tag">Alquiler</span><i data-img="3"></i></div><div class="body"><h3>Residencia Funes</h3><span class="price">USD 2.400 / mes</span><span class="loc">Funes Hills, Funes</span><div class="feat"><span>3 dorm.</span><span>2 baños</span><span>280 m²</span></div><a class="btn" href="#contacto" data-p="Residencia Funes">Consultar</a></div></article>
+<article class="card rv" data-op="alquiler"><div class="img" data-img="4"><span class="tag">Alquiler</span><i data-img="4"></i></div><div class="body"><h3>Loft Pichincha</h3><span class="price">USD 650 / mes</span><span class="loc">Pichincha, Rosario</span><div class="feat"><span>1 dorm.</span><span>1 baño</span><span>75 m²</span></div><a class="btn" href="#contacto" data-p="Loft Pichincha">Consultar</a></div></article>
+</div></div></section>
+
+<section id="servicios"><div class="wrap">
+<div class="rv"><h2>Servicios</h2><p class="lead">Un equipo para cada etapa: comprar, vender o alquilar con respaldo legal y comercial.</p></div>
+<div class="svc rv">
+<article><svg viewBox="0 0 40 40"><path d="M4 18 20 5l16 13M8 16v18h24V16M16 34V22h8v12"/></svg><h3>Compra</h3><p>Te acompañamos desde la búsqueda hasta la escritura, con estudio de títulos y negociación a tu favor.</p><a href="#contacto" data-s="Comprar una propiedad">Quiero comprar</a></article>
+<article><svg viewBox="0 0 40 40"><path d="M5 34h30M9 34V12h14v22M23 20h8v14M13 17h6M13 23h6M13 29h6"/></svg><h3>Venta</h3><p>Tasación realista, fotografía profesional y difusión en los canales que llegan a compradores reales.</p><a href="#contacto" data-s="Vender una propiedad">Quiero vender</a></article>
+<article><svg viewBox="0 0 40 40"><circle cx="14" cy="20" r="7"/><path d="M21 20h15M30 20v6M35 20v4"/></svg><h3>Alquiler</h3><p>Búsqueda de inquilinos, contratos claros y administración mensual para que no te ocupes de nada.</p><a href="#contacto" data-s="Alquilar una propiedad">Quiero alquilar</a></article>
+</div></div></section>
+
+<section class="contact" id="contacto"><div class="wrap cgrid">
+<div class="rv">
+<h2>Hablemos de tu próxima propiedad</h2>
+<p class="lead">Dejanos tu consulta y un asesor te responde dentro de las 24 horas hábiles. Si preferís algo más rápido, escribinos por WhatsApp.</p>
+<a class="wa" id="wa" href="https://wa.me/5493415550123?text=Hola%20Nova%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.900 1.200 2.200 1.300.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.100.1.700-.1 1.400Z"/></svg>Escribir por WhatsApp</a>
+</div>
+<div class="rv">
+<form id="form" novalidate>
+<div class="row"><label>Nombre<input name="nombre" autocomplete="name" required><span class="err"></span></label>
+<label>Teléfono<input name="tel" type="tel" autocomplete="tel" required><span class="err"></span></label></div>
+<label>Email<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+<label>Motivo<select name="motivo" id="motivo"><option>Comprar una propiedad</option><option>Vender una propiedad</option><option>Alquilar una propiedad</option><option>Consulta general</option></select></label>
+<label>Mensaje<textarea name="msg" id="msg" placeholder="Contanos qué estás buscando"></textarea></label>
+<button class="btn" type="submit">Enviar consulta</button>
+</form>
+<div class="ok" id="ok" role="status" tabindex="-1"><h3>¡Gracias, <span id="okn"></span>!</h3><p>Recibimos tu consulta. Un asesor de Nova te va a contactar muy pronto.</p><button class="btn ghost" id="again" type="button">Enviar otra consulta</button></div>
+</div>
+</div></section>
+</main>
+
+<a class="fab" id="fab" href="https://wa.me/5493415550123" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><div class="logo" style="color:var(--darkink)">NOVA<span>.</span></div><p style="max-width:34ch;margin-top:14px">Inmobiliaria ficticia creada como ejemplo de diseño. Compra, venta y alquiler con criterio y transparencia.</p></div>
+<div><h4>Contacto</h4><p>Av. Pellegrini 1250, Rosario</p><p><a href="tel:+543415550123">+54 341 555 0123</a></p><p><a href="mailto:hola@novainmobiliaria.example">hola@novainmobiliaria.example</a></p><p>Lun a vie, 9 a 18 h</p></div>
+<div><h4>Seguinos</h4><div class="soc">
+<a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Zm5.200-3.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200Z"/></svg></a>
+<a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.500c0-.7.200-1 1.200-1H17V2h-2.800C11.200 2 10 3.800 10 6.200V8H8v3.500h2V22h4V11.500h2.700L17 8h-3Z"/></svg></a>
+<a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9h4v12H4V9Zm2-6a2.300 2.300 0 1 1 0 4.600A2.300 2.300 0 0 1 6 3Zm5 6h3.800v1.700c.6-1 2-2 4-2 4 0 4.700 2.600 4.700 6V21h-4v-5.500c0-1.400 0-3-1.900-3s-2.200 1.400-2.200 2.900V21h-4V9Z"/></svg></a>
+</div></div>
+</div>
+<div class="copy">© 2026 Nova Inmobiliaria. Todos los derechos reservados.</div>
+</div></footer>
+
+<script>
+// Imágenes: ilustraciones arquitectónicas generadas en SVG (sin dependencias externas).
+// Para usar fotos reales, reemplazá la función img() por URLs embebidas como data: URI.
+const P=[["#1a1a1a","#c9a45c","#2b2b2b","#0b0b0b"],["#9ec2d8","#f4e9d2","#f1efe9","#3b4a3a"],["#f2a65a","#ffd9a0","#2a2a2e","#1d2a33"],["#cfe0ea","#fff","#8a7a5f","#4d6b4a"],["#a7bfd0","#e8e2d4","#dcdcdc","#555"],["#e98f5a","#ffd08a","#1c1c1c","#2d3b2a"]];
+function img(i){const[a,b,h,g]=P[i];const w=i==2?`<rect x="70" y="120" width="660" height="250" fill="${h}"/><rect x="110" y="165" width="200" height="205" fill="${b}" opacity=".85"/><rect x="340" y="165" width="150" height="205" fill="${b}" opacity=".6"/><rect x="520" y="165" width="170" height="205" fill="${b}" opacity=".85"/><rect x="50" y="108" width="700" height="16" fill="#111"/>`
+:`<rect x="120" y="230" width="560" height="170" fill="${h}"/><rect x="200" y="140" width="330" height="95" fill="${i==4?"#bbb":h}"/><rect x="170" y="222" width="440" height="14" fill="#111"/><rect x="190" y="130" width="360" height="12" fill="#111"/><rect x="150" y="255" width="250" height="145" fill="${b}" opacity=".9"/><rect x="430" y="255" width="120" height="145" fill="${b}" opacity=".7"/><rect x="575" y="255" width="90" height="145" fill="#222"/><rect x="230" y="160" width="230" height="55" fill="${b}" opacity=".6"/>`;
+const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="500" fill="url(#s)"/><circle cx="650" cy="90" r="38" fill="${b}" opacity=".8"/><rect y="400" width="800" height="100" fill="${g}"/>${w}<rect x="40" y="410" width="720" height="8" fill="#000" opacity=".25"/><circle cx="70" cy="360" r="42" fill="${g}"/><rect x="66" y="380" width="8" height="30" fill="#222"/><circle cx="745" cy="370" r="34" fill="${g}"/><rect x="741" y="385" width="8" height="26" fill="#222"/></svg>`;
+return `url("data:image/svg+xml;utf8,${encodeURIComponent(s)}")`}
+document.querySelectorAll("[data-img]").forEach(e=>e.style.backgroundImage=img(+e.dataset.img));
+// menú
+const bg=document.getElementById("burger"),mn=document.getElementById("menu");
+bg.onclick=()=>{const o=mn.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+mn.querySelectorAll("a").forEach(a=>a.onclick=()=>{mn.classList.remove("open");bg.setAttribute("aria-expanded",false)});
+// filtros
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+document.querySelectorAll(".card").forEach(c=>c.hidden=b.dataset.f!=="all"&&c.dataset.op!==b.dataset.f)});
+// prellenar formulario
+const motivo=document.getElementById("motivo"),msg=document.getElementById("msg");
+document.querySelectorAll("[data-p]").forEach(a=>a.addEventListener("click",()=>{motivo.value=/alquiler/i.test(a.closest(".card").dataset.op)?"Alquilar una propiedad":"Comprar una propiedad";msg.value=`Hola, me interesa la propiedad “${a.dataset.p}”. ¿Podrían darme más información?`}));
+document.querySelectorAll("[data-s]").forEach(a=>a.addEventListener("click",()=>{motivo.value=a.dataset.s}));
+// formulario
+const f=document.getElementById("form"),ok=document.getElementById("ok");
+f.addEventListener("submit",e=>{e.preventDefault();let v=true;
+[["nombre",x=>x.trim().length>1,"Ingresá tu nombre."],["tel",x=>x.replace(/\D/g,"").length>=8,"Ingresá un teléfono válido."],["email",x=>/^\S+@\S+\.\S+$/.test(x),"Ingresá un email válido."]].forEach(([n,t,m])=>{const i=f.elements[n],er=i.parentElement.querySelector(".err");const g=t(i.value);er.textContent=g?"":m;i.setAttribute("aria-invalid",!g);if(!g)v=false});
+if(!v)return;
+document.getElementById("okn").textContent=f.elements.nombre.value.trim().split(" ")[0];
+f.style.display="none";ok.classList.add("show");ok.focus()});
+document.getElementById("again").onclick=()=>{f.reset();f.style.display="grid";ok.classList.remove("show")};
+// reveal + contadores
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add("in");io.unobserve(x.target);
+x.target.querySelectorAll("[data-n]").forEach(c=>{const t=+c.dataset.n;let n=0;const st=()=>{n+=Math.ceil(t/50);if(n>=t){c.textContent=t;return}c.textContent=n;requestAnimationFrame(st)};st()})}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
