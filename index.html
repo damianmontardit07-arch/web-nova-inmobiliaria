@@ -161,7 +161,7 @@ footer p{margin:6px 0}footer a:hover{color:var(--gold)}
 <article class="card rv" data-op="venta"><div class="img" data-img="1"><span class="tag">Venta</span><i data-img="1"></i></div><div class="body"><h3>Casa Fisherton</h3><span class="price">USD 485.000</span><span class="loc">Fisherton, Rosario</span><div class="feat"><span>4 dorm.</span><span>3 baños</span><span>320 m²</span></div><a class="btn" href="#contacto" data-p="Casa Fisherton">Consultar</a></div></article>
 <article class="card rv" data-op="venta"><div class="img" data-img="2"><span class="tag">Venta</span><i data-img="2"></i></div><div class="body"><h3>Penthouse Puerto Norte</h3><span class="price">USD 720.000</span><span class="loc">Puerto Norte, Rosario</span><div class="feat"><span>3 dorm.</span><span>3 baños</span><span>210 m²</span></div><a class="btn" href="#contacto" data-p="Penthouse Puerto Norte">Consultar</a></div></article>
 <article class="card rv" data-op="alquiler"><div class="img" data-img="3"><span class="tag">Alquiler</span><i data-img="3"></i></div><div class="body"><h3>Residencia Funes</h3><span class="price">USD 2.400 / mes</span><span class="loc">Funes Hills, Funes</span><div class="feat"><span>3 dorm.</span><span>2 baños</span><span>280 m²</span></div><a class="btn" href="#contacto" data-p="Residencia Funes">Consultar</a></div></article>
-<article class="card rv" data-op="alquiler"><div class="img" data-img="4"><span class="tag">Alquiler</span><i data-img="4"></i></div><div class="body"><h3>Loft Pichincha</h3><span class="price">USD 650 / mes</span><span class="loc">Pichincha, Rosario</span><div class="feat"><span>1 dorm.</span><span>1 baño</span><span>75 m²</span></div><a class="btn" href="#contacto" data-p="Loft Pichincha">Consultar</a></div></article>
+<article class="card rv" data-op="venta"><div class="img" data-img="4"><span class="tag">Venta</span><i data-img="4"></i></div><div class="body"><h3>Casa en Zona Centro</h3><span class="price">Consultar precio</span><span class="loc">Zona Centro</span><div class="feat"><span>Casa grande</span><span>Patio amplio</span><span>Jardín delantero</span><span>Dos pisos</span></div><a class="btn" href="#contacto" data-p="Casa en Zona Centro">Consultar</a></div></article>
 </div></div></section>
 
 <section id="servicios"><div class="wrap">
@@ -210,12 +210,13 @@ footer p{margin:6px 0}footer a:hover{color:var(--gold)}
 <script>
 // Imágenes: ilustraciones arquitectónicas generadas en SVG (sin dependencias externas).
 // Para usar fotos reales, reemplazá la función img() por URLs embebidas como data: URI.
-const P=[["#1a1a1a","#c9a45c","#2b2b2b","#0b0b0b"],["#9ec2d8","#f4e9d2","#f1efe9","#3b4a3a"],["#f2a65a","#ffd9a0","#2a2a2e","#1d2a33"],["#cfe0ea","#fff","#8a7a5f","#4d6b4a"],["#a7bfd0","#e8e2d4","#dcdcdc","#555"],["#e98f5a","#ffd08a","#1c1c1c","#2d3b2a"]];
-function img(i){const[a,b,h,g]=P[i];const w=i==2?`<rect x="70" y="120" width="660" height="250" fill="${h}"/><rect x="110" y="165" width="200" height="205" fill="${b}" opacity=".85"/><rect x="340" y="165" width="150" height="205" fill="${b}" opacity=".6"/><rect x="520" y="165" width="170" height="205" fill="${b}" opacity=".85"/><rect x="50" y="108" width="700" height="16" fill="#111"/>`
-:`<rect x="120" y="230" width="560" height="170" fill="${h}"/><rect x="200" y="140" width="330" height="95" fill="${i==4?"#bbb":h}"/><rect x="170" y="222" width="440" height="14" fill="#111"/><rect x="190" y="130" width="360" height="12" fill="#111"/><rect x="150" y="255" width="250" height="145" fill="${b}" opacity=".9"/><rect x="430" y="255" width="120" height="145" fill="${b}" opacity=".7"/><rect x="575" y="255" width="90" height="145" fill="#222"/><rect x="230" y="160" width="230" height="55" fill="${b}" opacity=".6"/>`;
-const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="500" fill="url(#s)"/><circle cx="650" cy="90" r="38" fill="${b}" opacity=".8"/><rect y="400" width="800" height="100" fill="${g}"/>${w}<rect x="40" y="410" width="720" height="8" fill="#000" opacity=".25"/><circle cx="70" cy="360" r="42" fill="${g}"/><rect x="66" y="380" width="8" height="30" fill="#222"/><circle cx="745" cy="370" r="34" fill="${g}"/><rect x="741" y="385" width="8" height="26" fill="#222"/></svg>`;
-return `url("data:image/svg+xml;utf8,${encodeURIComponent(s)}")`}
-document.querySelectorAll("[data-img]").forEach(e=>e.style.backgroundImage=img(+e.dataset.img));
+const FOTOS = {
+  4: "casa nova.jpeg"
+};
+document.querySelectorAll("[data-img]").forEach(e => {
+  const ruta = FOTOS[+e.dataset.img];
+  if (ruta) e.style.backgroundImage = `url("${ruta}")`;
+});
 // menú
 const bg=document.getElementById("burger"),mn=document.getElementById("menu");
 bg.onclick=()=>{const o=mn.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
